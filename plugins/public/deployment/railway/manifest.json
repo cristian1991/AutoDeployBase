@@ -1,0 +1,65 @@
+{
+  "name": "deploy-railway",
+  "displayName": "Railway Deployment",
+  "version": "1.0.0",
+  "description": "Deploy to Railway with auto-scaling, databases, and integrated services",
+  "type": "deployment",
+  "tier": "public",
+  "category": "deployment",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+
+  "compatibleWith": {
+    "frameworks": ["next", "nuxt", "sveltekit", "react", "remix", "astro", "hono", "express"]
+  },
+
+  "features": [
+    "Auto-deployment from GitHub",
+    "Built-in PostgreSQL/MySQL/Redis",
+    "Automatic HTTPS",
+    "Custom domains",
+    "Environment management",
+    "Preview deployments",
+    "Cron jobs",
+    "Private networking",
+    "Monorepo support"
+  ],
+
+  "generates": {
+    "isolated": false,
+    "files": ["railway.json", "Procfile", "docs/deployment-railway.md"]
+  },
+
+  "templates": {
+    "directory": "templates",
+    "common": ["docs/deployment-railway.md"]
+  },
+
+  "envVars": {
+    "required": [],
+    "optional": [
+      {
+        "name": "RAILWAY_TOKEN",
+        "description": "Railway API token for CLI deployments"
+      },
+      {
+        "name": "RAILWAY_PROJECT_ID",
+        "description": "Railway project ID"
+      }
+    ]
+  },
+
+  "documentation": "https://docs.autodeploybase.dev/plugins/deploy-railway",
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "astro"],
+    "adapters": ["config", "docs"],
+    "adapterConstraints": {
+      "next": { "config": "full", "docs": "full" },
+      "remix": { "config": "full", "docs": "full" },
+      "nuxt": { "config": "full", "docs": "full" },
+      "astro": { "config": "full", "docs": "full" }
+    },
+    "notes": "Railway deployment file/docs generation is supported across primary targets including Astro; explicit fixture coverage now validates the Astro deployment config lane too."
+  }
+}

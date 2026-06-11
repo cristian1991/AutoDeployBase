@@ -1,0 +1,54 @@
+// Admin Dashboard Plugin - Prisma Schema Additions
+// These models support the admin panel functionality
+
+model WebsiteSettings {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Json
+  updatedAt DateTime @updatedAt
+
+  @@index([key])
+}
+
+model PluginSettings {
+  id         String   @id @default(cuid())
+  pluginSlug String
+  key        String
+  value      Json
+  encrypted  Boolean  @default(false)
+  updatedAt  DateTime @updatedAt
+
+  @@unique([pluginSlug, key])
+  @@index([pluginSlug])
+}
+
+model InstalledPlugin {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  version     String
+  isEnabled   Boolean  @default(true)
+  installedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  config      Json?
+
+  @@index([slug])
+  @@index([isEnabled])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  data      Json?
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([action])
+  @@index([entity])
+  @@index([createdAt])
+}

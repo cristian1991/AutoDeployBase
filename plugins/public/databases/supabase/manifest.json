@@ -1,0 +1,114 @@
+{
+  "name": "database-supabase",
+  "displayName": "Supabase",
+  "version": "1.0.0",
+  "type": "databases",
+  "category": "database",
+  "tier": "public",
+  "description": "Supabase PostgreSQL database with auth, real-time subscriptions, storage, and edge functions support",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+
+  "templates": {
+    "directory": "templates",
+    "structure": {
+      "lib": ["supabase.ts", "supabase-server.ts", "supabase-admin.ts", "db.ts"],
+      "types": ["supabase.ts"]
+    }
+  },
+
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "@supabase/ssr": "^0.5.0"
+  },
+
+  "devDependencies": {
+    "supabase": "^1.200.0"
+  },
+
+  "features": [
+    "Supabase client setup",
+    "Server-side client for SSR",
+    "Admin client for elevated operations",
+    "TypeScript types generation",
+    "Real-time subscriptions helper",
+    "Row Level Security (RLS) utilities",
+    "Storage bucket helpers",
+    "Auth integration ready"
+  ],
+
+  "generates": {
+    "isolated": false,
+    "files": [
+      "lib/supabase.ts",
+      "lib/supabase-server.ts",
+      "lib/supabase-admin.ts",
+      "lib/db.ts",
+      "types/supabase.ts",
+      ".env.database.example"
+    ]
+  },
+
+  "registers": {
+    "exports": {
+      "@/lib/supabase": ["supabase", "createClient"],
+      "@/lib/supabase-server": ["createServerClient"],
+      "@/lib/supabase-admin": ["createAdminClient"],
+      "@/lib/db": ["query", "queryOne", "insert", "update", "remove", "subscribe"]
+    }
+  },
+
+  "config": {
+    "provider": "supabase",
+    "env_var": "SUPABASE_URL"
+  },
+
+  "scripts": {
+    "db:types": "supabase gen types typescript --project-id $SUPABASE_PROJECT_ID > types/supabase.ts",
+    "db:push": "supabase db push",
+    "db:migrate": "supabase migration new",
+    "db:diff": "supabase db diff",
+    "db:reset": "supabase db reset"
+  },
+
+  "envVariables": [
+    {
+      "name": "NEXT_PUBLIC_SUPABASE_URL",
+      "description": "Supabase project URL",
+      "required": true,
+      "example": "https://your-project.supabase.co"
+    },
+    {
+      "name": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "description": "Supabase anonymous/public key",
+      "required": true,
+      "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    },
+    {
+      "name": "SUPABASE_SERVICE_ROLE_KEY",
+      "description": "Supabase service role key (server-only, bypasses RLS)",
+      "required": false,
+      "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    },
+    {
+      "name": "SUPABASE_PROJECT_ID",
+      "description": "Supabase project ID for CLI commands",
+      "required": false,
+      "example": "your-project-id"
+    }
+  ],
+
+  "documentation": "https://docs.autodeploybase.dev/plugins/database-supabase",
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "astro"],
+    "adapters": ["runtime", "schema", "tooling"],
+    "adapterConstraints": {
+      "next": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "remix": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "nuxt": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "astro": { "runtime": "full", "schema": "full", "tooling": "full" }
+    },
+    "notes": "Supabase runtime/schema/tooling outputs are generated consistently across Next, Remix, Nuxt, and Astro, including Astro-compatible server-client and auth helper middleware scaffolds."
+  }
+}

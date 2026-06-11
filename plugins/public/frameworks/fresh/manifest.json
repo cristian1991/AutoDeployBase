@@ -1,0 +1,38 @@
+{
+  "name": "framework-fresh",
+  "displayName": "Fresh (Deno)",
+  "version": "1.0.0",
+  "type": "frameworks",
+  "category": "framework",
+  "tier": "public",
+  "description": "Fresh framework with Deno runtime - islands architecture with TypeScript",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+  "runtime": "deno",
+  "dependencies": {},
+  "devDependencies": {},
+  "features": {
+    "routing": true,
+    "ssr": true,
+    "islands": true,
+    "typescript": true,
+    "edgeDeployment": true
+  },
+  "compatibleWith": {
+    "databases": ["postgresql", "sqlite"],
+    "deployment": ["deno-deploy", "docker"]
+  },
+  "config": {
+    "denoVersion": ">=1.40.0",
+    "freshVersion": "1.6.x"
+  },
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["fresh"],
+    "adapters": ["scaffold", "tooling"],
+    "adapterConstraints": {
+      "fresh": { "scaffold": "full", "tooling": "full" }
+    },
+    "notes": "Framework base contract is scaffold + tooling only; runtime integration validation is intentionally out of scope for this plugin and not claimed in adapters."
+  }
+}

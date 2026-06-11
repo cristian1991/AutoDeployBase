@@ -1,0 +1,86 @@
+{
+  "name": "feature-capacitor",
+  "displayName": "Capacitor Integration",
+  "version": "1.0.0",
+  "description": "Capacitor mobile shell integration for wrapping generated web apps with a native bridge, build hints, and auth-storage guidance.",
+  "type": "features",
+  "tier": "public",
+  "category": "mobile",
+  "generator": "./generator.js",
+
+  "dependencies": {},
+
+  "optionalDependencies": {
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/preferences": "^6.0.0"
+  },
+
+  "features": [
+    "Capacitor shell config generation",
+    "Framework-aware webDir build guidance",
+    "Mobile bridge bootstrap helper",
+    "Auth storage helper with native/web fallback",
+    "Platform setup documentation"
+  ],
+
+  "generates": {
+    "isolated": false,
+    "files": [
+      "capacitor.config.ts",
+      "plugins/feature-capacitor/lib/mobile/capacitor-bridge.ts",
+      "plugins/feature-capacitor/lib/mobile/auth-storage.ts",
+      "plugins/feature-capacitor/lib/mobile/build-target.ts",
+      "scripts/capacitor-sync.mjs",
+      "plugins/feature-capacitor/docs/setup.md",
+      ".env.capacitor.example"
+    ]
+  },
+
+  "registers": {
+    "exports": {
+      "@/plugins/feature-capacitor/lib/mobile/capacitor-bridge": [
+        "CAPACITOR_RUNTIME_EVENT",
+        "getCapacitorPlatform",
+        "initializeCapacitorBridge",
+        "isNativeCapacitor"
+      ],
+      "@/plugins/feature-capacitor/lib/mobile/auth-storage": [
+        "clearMobileAuthState",
+        "loadMobileAuthState",
+        "persistMobileAuthState"
+      ]
+    }
+  },
+
+  "envVariables": [
+    {
+      "name": "CAPACITOR_APP_ID",
+      "description": "Reverse-DNS app identifier for native Capacitor builds",
+      "required": true,
+      "default": "dev.autodeploybase.app"
+    },
+    {
+      "name": "CAPACITOR_APP_NAME",
+      "description": "Display name for the mobile app shell",
+      "required": true,
+      "default": "AutoDeployBase App"
+    }
+  ],
+
+  "documentation": "https://docs.autodeploybase.dev/plugins/feature-capacitor",
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "sveltekit", "astro"],
+    "adapters": ["shell", "bridge", "build", "authStorage"],
+    "adapterConstraints": {
+      "next": { "shell": "full", "bridge": "full", "build": "full", "authStorage": "full" },
+      "remix": { "shell": "full", "bridge": "full", "build": "full", "authStorage": "full" },
+      "nuxt": { "shell": "full", "bridge": "full", "build": "full", "authStorage": "full" },
+      "sveltekit": { "shell": "full", "bridge": "full", "build": "full", "authStorage": "full" },
+      "astro": { "shell": "full", "bridge": "full", "build": "full", "authStorage": "full" }
+    },
+    "notes": "Capacitor shell, bridge, build-target, and auth storage outputs are generated across Next, Remix, Nuxt, SvelteKit, and Astro. Native platform sync and device plugin enablement still remain app-owned deployment concerns."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "deploy-docker",
+  "displayName": "Docker Deployment",
+  "version": "1.0.0",
+  "description": "Containerize your application with optimized Dockerfiles and docker-compose configurations",
+  "type": "deployment",
+  "tier": "public",
+  "category": "deployment",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+  "compatibleWith": {
+    "frameworks": ["next", "nuxt", "sveltekit", "react", "remix", "astro"]
+  },
+  "generates": {
+    "isolated": false,
+    "files": [
+      "Dockerfile",
+      "Dockerfile.dev",
+      "docker-compose.yml",
+      "docker-compose.prod.yml",
+      ".dockerignore",
+      "docs/deployment-docker.md"
+    ]
+  },
+  "templates": {
+    "directory": "templates",
+    "frameworkSpecific": {
+      "next": ["next/Dockerfile"],
+      "nuxt": ["nuxt/Dockerfile"],
+      "sveltekit": ["sveltekit/Dockerfile"],
+      "react": ["react/Dockerfile", "react/nginx.conf"],
+      "astro": ["astro/Dockerfile"]
+    },
+    "common": [
+      "common/Dockerfile",
+      "common/Dockerfile.dev",
+      "common/.dockerignore",
+      "common/docker-compose.yml.template",
+      "common/docker-compose.prod.yml.template",
+      "docs/deployment-docker.md"
+    ]
+  },
+  "envVars": {
+    "required": [],
+    "optional": [
+      {
+        "name": "DOCKER_REGISTRY",
+        "description": "Docker registry URL for pushing images"
+      },
+      {
+        "name": "DOCKER_IMAGE_TAG",
+        "description": "Tag for Docker images"
+      },
+      {
+        "name": "PORT",
+        "description": "Application port (default: 3000)"
+      }
+    ]
+  },
+  "files": ["generator.js", "manifest.json", "templates/"],
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "astro"],
+    "adapters": ["config", "docs"],
+    "adapterConstraints": {
+      "next": { "config": "full", "docs": "full" },
+      "remix": { "config": "full", "docs": "full" },
+      "nuxt": { "config": "full", "docs": "full" },
+      "astro": { "config": "full", "docs": "full" }
+    },
+    "notes": "Docker config/docs generation exists for major adapters including Astro static builds; portability remains focused on config/docs outputs rather than runtime app parity."
+  }
+}

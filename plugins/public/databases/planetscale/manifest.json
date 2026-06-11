@@ -1,0 +1,102 @@
+{
+  "name": "database-planetscale",
+  "displayName": "PlanetScale",
+  "version": "1.0.0",
+  "type": "databases",
+  "category": "database",
+  "tier": "public",
+  "description": "PlanetScale serverless MySQL database with Drizzle ORM, branching support, and edge-ready connections",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+
+  "templates": {
+    "directory": "templates",
+    "structure": {
+      "lib": ["db.ts", "schema.ts"],
+      "drizzle": ["config.ts"]
+    }
+  },
+
+  "dependencies": {
+    "@planetscale/database": "^1.18.0",
+    "drizzle-orm": "^0.34.0"
+  },
+
+  "devDependencies": {
+    "drizzle-kit": "^0.26.0"
+  },
+
+  "features": [
+    "PlanetScale serverless driver",
+    "Drizzle ORM integration",
+    "Edge runtime compatible",
+    "Database branching support",
+    "Safe migrations workflow",
+    "Connection pooling",
+    "Query builder utilities",
+    "TypeScript types"
+  ],
+
+  "generates": {
+    "isolated": false,
+    "files": ["lib/db.ts", "lib/schema.ts", "drizzle.config.ts", ".env.database.example"]
+  },
+
+  "registers": {
+    "exports": {
+      "@/lib/db": ["db", "queryBuilder"],
+      "@/lib/schema": ["*"]
+    }
+  },
+
+  "config": {
+    "provider": "planetscale",
+    "env_var": "DATABASE_URL"
+  },
+
+  "scripts": {
+    "db:push": "drizzle-kit push",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio"
+  },
+
+  "envVariables": [
+    {
+      "name": "DATABASE_URL",
+      "description": "PlanetScale connection string",
+      "required": true,
+      "example": "mysql://username:password@host.connect.psdb.cloud/database?ssl={\"rejectUnauthorized\":true}"
+    },
+    {
+      "name": "DATABASE_HOST",
+      "description": "PlanetScale host (alternative to URL)",
+      "required": false,
+      "example": "aws.connect.psdb.cloud"
+    },
+    {
+      "name": "DATABASE_USERNAME",
+      "description": "PlanetScale username",
+      "required": false
+    },
+    {
+      "name": "DATABASE_PASSWORD",
+      "description": "PlanetScale password",
+      "required": false
+    }
+  ],
+
+  "documentation": "https://docs.autodeploybase.dev/plugins/database-planetscale",
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "astro"],
+    "adapters": ["runtime", "schema", "tooling"],
+    "adapterConstraints": {
+      "next": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "remix": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "nuxt": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "astro": { "runtime": "full", "schema": "full", "tooling": "full" }
+    },
+    "notes": "PlanetScale runtime/schema/tooling outputs are framework-agnostic across Next, Remix, Nuxt, and Astro; explicit fixture coverage now validates the Astro lane too."
+  }
+}

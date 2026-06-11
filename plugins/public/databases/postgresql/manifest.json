@@ -1,0 +1,94 @@
+{
+  "name": "database-postgresql",
+  "displayName": "PostgreSQL",
+  "version": "1.0.0",
+  "type": "databases",
+  "category": "database",
+  "tier": "public",
+  "description": "PostgreSQL database with Prisma ORM, including pagination utilities, transaction helpers, and Docker setup",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+
+  "templates": {
+    "directory": "templates",
+    "structure": {
+      "lib": ["prisma.ts", "db.ts"],
+      "prisma": ["schema.prisma.template", "seed.ts"]
+    }
+  },
+
+  "dependencies": {
+    "@prisma/client": "^5.22.0"
+  },
+
+  "devDependencies": {
+    "prisma": "^5.22.0",
+    "ts-node": "^10.9.0"
+  },
+
+  "features": [
+    "Prisma ORM integration",
+    "PostgreSQL 15 Docker setup",
+    "Pagination utilities",
+    "Transaction helpers",
+    "Soft delete utilities",
+    "Unique slug generator",
+    "Seed file template"
+  ],
+
+  "generates": {
+    "isolated": false,
+    "files": [
+      "lib/prisma.ts",
+      "lib/db.ts",
+      "prisma/schema.prisma",
+      "prisma/seed.ts",
+      "docker-compose.yml",
+      ".env.database.example"
+    ]
+  },
+
+  "registers": {
+    "exports": {
+      "@/lib/prisma": ["prisma"],
+      "@/lib/db": ["paginate", "withTransaction", "withSoftDelete", "generateUniqueSlug"]
+    }
+  },
+
+  "config": {
+    "provider": "postgresql",
+    "env_var": "DATABASE_URL",
+    "default_port": 5432
+  },
+
+  "scripts": {
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio",
+    "db:generate": "prisma generate"
+  },
+
+  "envVariables": [
+    {
+      "name": "DATABASE_URL",
+      "description": "PostgreSQL connection string",
+      "required": true,
+      "example": "postgresql://postgres:postgres@localhost:5432/myapp?schema=public"
+    }
+  ],
+
+  "documentation": "https://docs.autodeploybase.dev/plugins/database-postgresql",
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "astro"],
+    "adapters": ["runtime", "schema", "tooling"],
+    "adapterConstraints": {
+      "next": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "remix": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "nuxt": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "astro": { "runtime": "full", "schema": "full", "tooling": "full" }
+    },
+    "notes": "Runtime/schema/tooling artifacts are framework-agnostic and generated consistently across Next, Remix, Nuxt, and Astro; explicit fixture coverage now validates the Astro lane too."
+  }
+}

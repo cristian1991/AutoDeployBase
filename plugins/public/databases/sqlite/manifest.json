@@ -1,0 +1,123 @@
+{
+  "name": "database-sqlite",
+  "displayName": "SQLite",
+  "version": "1.0.0",
+  "type": "databases",
+  "category": "database",
+  "tier": "public",
+  "description": "SQLite database with Prisma ORM - perfect for development and small projects. Includes backup utilities, integrity checks, and WAL mode support.",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+
+  "templates": {
+    "directory": "templates",
+    "structure": {
+      "lib": ["prisma.ts", "db.ts", "sqlite-utils.ts"],
+      "prisma": ["schema.prisma.template", "seed.ts", ".gitignore"],
+      "scripts": ["backup-db.ts"]
+    }
+  },
+
+  "dependencies": {
+    "@prisma/client": "^5.22.0"
+  },
+
+  "devDependencies": {
+    "prisma": "^5.22.0",
+    "ts-node": "^10.9.0"
+  },
+
+  "features": [
+    "Prisma ORM integration",
+    "Zero external dependencies",
+    "File-based storage",
+    "Pagination utilities",
+    "Transaction helpers",
+    "Database backup/restore",
+    "Integrity checking",
+    "WAL mode support",
+    "VACUUM for space reclamation",
+    "SQL export",
+    "Seed file template"
+  ],
+
+  "generates": {
+    "isolated": false,
+    "files": [
+      "lib/prisma.ts",
+      "lib/db.ts",
+      "lib/sqlite-utils.ts",
+      "prisma/schema.prisma",
+      "prisma/seed.ts",
+      "prisma/.gitignore",
+      "scripts/backup-db.ts",
+      ".env.database.example"
+    ]
+  },
+
+  "registers": {
+    "exports": {
+      "@/lib/prisma": ["prisma"],
+      "@/lib/db": [
+        "paginate",
+        "withTransaction",
+        "withSoftDelete",
+        "generateUniqueSlug",
+        "checkConnection"
+      ],
+      "@/lib/sqlite-utils": [
+        "getDatabasePath",
+        "getDatabaseSize",
+        "getDatabaseSizeFormatted",
+        "vacuumDatabase",
+        "analyzeDatabase",
+        "checkIntegrity",
+        "getTableStats",
+        "exportToSql",
+        "createBackup",
+        "restoreFromBackup",
+        "enableWalMode",
+        "getJournalMode"
+      ]
+    }
+  },
+
+  "config": {
+    "provider": "sqlite",
+    "env_var": "DATABASE_URL",
+    "default_file": "prisma/dev.db"
+  },
+
+  "scripts": {
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio",
+    "db:generate": "prisma generate",
+    "db:backup": "npx ts-node scripts/backup-db.ts",
+    "db:check": "npx ts-node scripts/backup-db.ts --check"
+  },
+
+  "envVariables": [
+    {
+      "name": "DATABASE_URL",
+      "description": "SQLite database file path",
+      "required": true,
+      "default": "file:./prisma/dev.db"
+    }
+  ],
+
+  "documentation": "https://docs.autodeploybase.dev/plugins/database-sqlite",
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "astro"],
+    "adapters": ["runtime", "schema", "tooling"],
+    "adapterConstraints": {
+      "next": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "remix": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "nuxt": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "astro": { "runtime": "full", "schema": "full", "tooling": "full" }
+    },
+    "notes": "SQLite runtime/schema/tooling outputs are framework-agnostic across Next, Remix, Nuxt, and Astro; explicit fixture coverage now validates the Astro lane too."
+  }
+}

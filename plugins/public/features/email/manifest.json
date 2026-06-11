@@ -1,0 +1,183 @@
+{
+  "name": "feature-email",
+  "displayName": "Email",
+  "version": "1.0.0",
+  "description": "Transactional email with Nodemailer. Free: manual SMTP config. Premium: one-click provider setup (Resend, SendGrid, Mailgun, SES, Postmark)",
+  "type": "features",
+  "tier": "public",
+  "category": "communication",
+  "generator": "./generator.js",
+
+  "templates": {
+    "directory": "templates",
+    "structure": {
+      "lib/email": ["client.ts", "templates.ts", "runtime-endpoints.ts"],
+      "lib/email/providers": [
+        "index.ts",
+        "smtp.ts",
+        "resend.ts",
+        "sendgrid.ts",
+        "mailgun.ts",
+        "ses.ts",
+        "postmark.ts"
+      ],
+      "app/api/email/send": ["route.ts"],
+      "components/email": ["EmailComposer.tsx"]
+    }
+  },
+
+  "dependencies": {
+    "nodemailer": "^6.9.0"
+  },
+
+  "optionalDependencies": {
+    "resend": "^3.0.0",
+    "@sendgrid/mail": "^8.0.0",
+    "mailgun.js": "^10.0.0",
+    "@aws-sdk/client-ses": "^3.0.0",
+    "postmark": "^4.0.0",
+    "form-data": "^4.0.0"
+  },
+
+  "features": [
+    "Unified email sending interface",
+    "6 built-in responsive email templates",
+    "SMTP provider (free)",
+    "Resend, SendGrid, Mailgun, SES, Postmark (premium)",
+    "Attachments support",
+    "Template variable substitution",
+    "Email verification helper",
+    "React EmailComposer component"
+  ],
+
+  "generates": {
+    "isolated": true,
+    "folder": "plugins/feature-email",
+    "files": [
+      "lib/email/client.ts",
+      "lib/email/runtime-endpoints.ts",
+      "lib/email/templates.ts",
+      "lib/email/providers/index.ts",
+      "lib/email/providers/smtp.ts",
+      "lib/email/providers/resend.ts",
+      "lib/email/providers/sendgrid.ts",
+      "lib/email/providers/mailgun.ts",
+      "lib/email/providers/ses.ts",
+      "lib/email/providers/postmark.ts",
+      "app/api/email/send/route.ts",
+      "components/email/EmailComposer.tsx",
+      ".env.email.example"
+    ]
+  },
+
+  "registers": {
+    "apiRoutes": ["email/send"],
+    "exports": {
+      "@/lib/email": [
+        "sendEmail",
+        "sendWelcomeEmail",
+        "sendPasswordResetEmail",
+        "sendVerificationEmail",
+        "sendNotificationEmail",
+        "sendInvoiceEmail",
+        "verifyEmailConfig"
+      ],
+      "@/lib/email/templates": ["renderTemplate", "getAvailableTemplates"],
+      "@/lib/email/runtime-endpoints": ["getEmailApiBase", "emailEndpoint"],
+      "@/lib/email/providers": ["getProvider", "getAvailableProviders"]
+    }
+  },
+
+  "envVariables": [
+    {
+      "name": "SMTP_HOST",
+      "description": "SMTP server hostname",
+      "required": false,
+      "default": "smtp.gmail.com"
+    },
+    {
+      "name": "SMTP_PORT",
+      "description": "SMTP server port (587 for TLS, 465 for SSL)",
+      "required": false,
+      "default": "587"
+    },
+    {
+      "name": "SMTP_USER",
+      "description": "SMTP username/email",
+      "required": false
+    },
+    {
+      "name": "SMTP_PASS",
+      "description": "SMTP password or app-specific password",
+      "required": false
+    },
+    {
+      "name": "SMTP_FROM",
+      "description": "Default sender email address",
+      "required": true
+    },
+    {
+      "name": "EMAIL_PROVIDER",
+      "description": "Email provider: smtp, resend, sendgrid, mailgun, ses, postmark",
+      "required": false,
+      "default": "smtp"
+    }
+  ],
+
+  "premiumProviders": [
+    {
+      "name": "resend",
+      "displayName": "Resend",
+      "description": "Modern email API for developers",
+      "envVar": "RESEND_API_KEY",
+      "tier": "premium"
+    },
+    {
+      "name": "sendgrid",
+      "displayName": "SendGrid",
+      "description": "Twilio SendGrid email delivery",
+      "envVar": "SENDGRID_API_KEY",
+      "tier": "premium"
+    },
+    {
+      "name": "mailgun",
+      "displayName": "Mailgun",
+      "description": "Powerful email API by Sinch",
+      "envVar": "MAILGUN_API_KEY",
+      "envVarDomain": "MAILGUN_DOMAIN",
+      "tier": "premium"
+    },
+    {
+      "name": "ses",
+      "displayName": "Amazon SES",
+      "description": "AWS Simple Email Service",
+      "envVar": "AWS_ACCESS_KEY_ID",
+      "envVarSecret": "AWS_SECRET_ACCESS_KEY",
+      "envVarRegion": "AWS_REGION",
+      "tier": "premium"
+    },
+    {
+      "name": "postmark",
+      "displayName": "Postmark",
+      "description": "Transactional email with deliverability focus",
+      "envVar": "POSTMARK_API_KEY",
+      "tier": "premium"
+    }
+  ],
+
+  "documentation": "https://docs.autodeploybase.dev/plugins/feature-email",
+
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "sveltekit", "astro"],
+    "adapters": ["api", "ui", "runtime"],
+    "adapterConstraints": {
+      "next": { "api": "full", "ui": "full", "runtime": "full" },
+      "remix": { "api": "full", "ui": "full", "runtime": "full" },
+      "nuxt": { "api": "full", "ui": "full", "runtime": "full" },
+      "sveltekit": { "api": "full", "ui": "full", "runtime": "full" },
+      "astro": { "api": "full", "ui": "full", "runtime": "full" }
+    },
+    "notes": "Adapter coverage validated across Next.js, Remix, Nuxt, SvelteKit, and Astro generation paths, using native Svelte output where available plus Astro endpoint generation with React-island email UI reuse."
+  }
+}

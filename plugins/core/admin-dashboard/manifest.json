@@ -1,0 +1,161 @@
+{
+  "name": "admin-dashboard",
+  "displayName": "Admin Dashboard",
+  "version": "1.0.0",
+  "description": "Core admin panel with user management, settings, and plugin integration. Always included in generated projects.",
+  "type": "admin",
+  "category": "core",
+  "tier": "core",
+  "generator": "generator.js",
+  "author": "AutoDeployBase",
+  "homepage": "https://autodeploybase.dev/plugins/admin-dashboard",
+
+  "generates": {
+    "isolated": true,
+    "folder": "plugins/admin-dashboard"
+  },
+
+  "frameworks": {
+    "supported": ["next", "nuxt", "sveltekit", "remix", "solid", "astro"],
+    "primary": "next"
+  },
+
+  "mitosis": {
+    "enabled": true,
+    "targets": ["react", "vue", "svelte", "solid", "qwik"],
+    "srcDir": "src",
+    "outDir": "compiled",
+    "components": ["AdminSidebar", "AdminHeader", "DataTable", "SettingsForm", "StatsCard"]
+  },
+
+  "dependencies": {
+    "lucide-react": "^0.400.0",
+    "next-auth": "^4.0.0"
+  },
+
+  "peerDependencies": {
+    "prisma": "^5.0.0",
+    "@prisma/client": "^5.0.0"
+  },
+
+  "capabilities": {
+    "adminMenus": true,
+    "settings": true,
+    "providers": false,
+    "prismaSchema": true,
+    "apiRoutes": true,
+    "cssVariables": true
+  },
+
+  "settings": {
+    "title": "Admin Dashboard Settings",
+    "description": "Configure the admin panel",
+    "schema": [
+      {
+        "key": "siteName",
+        "type": "string",
+        "label": "Site Name",
+        "description": "Name shown in admin header",
+        "default": "My Application"
+      },
+      {
+        "key": "adminEmail",
+        "type": "email",
+        "label": "Admin Email",
+        "description": "Primary admin contact email",
+        "required": true
+      },
+      {
+        "key": "theme",
+        "type": "select",
+        "label": "Admin Theme",
+        "options": [
+          { "value": "light", "label": "Light" },
+          { "value": "dark", "label": "Dark" },
+          { "value": "system", "label": "System" }
+        ],
+        "default": "system"
+      },
+      {
+        "key": "sidebarCollapsed",
+        "type": "boolean",
+        "label": "Sidebar Collapsed by Default",
+        "default": false
+      }
+    ]
+  },
+
+  "adminMenus": [
+    {
+      "id": "dashboard",
+      "label": "Dashboard",
+      "icon": "LayoutDashboard",
+      "href": "/admin",
+      "order": 0
+    },
+    {
+      "id": "users",
+      "label": "Users",
+      "icon": "Users",
+      "href": "/admin/users",
+      "order": 10
+    },
+    {
+      "id": "purchases",
+      "label": "Purchases",
+      "icon": "CreditCard",
+      "href": "/admin/purchases",
+      "order": 20
+    },
+    {
+      "id": "licenses",
+      "label": "Licenses",
+      "icon": "KeyRound",
+      "href": "/admin/licenses",
+      "order": 30
+    },
+    {
+      "id": "plugins",
+      "label": "Plugins",
+      "icon": "Puzzle",
+      "href": "/admin/plugins",
+      "order": 80
+    },
+    {
+      "id": "settings",
+      "label": "Settings",
+      "icon": "Settings",
+      "href": "/admin/settings",
+      "order": 100,
+      "children": [
+        {
+          "id": "settings-general",
+          "label": "General",
+          "href": "/admin/settings"
+        },
+        {
+          "id": "settings-appearance",
+          "label": "Appearance",
+          "href": "/admin/settings/appearance"
+        }
+      ]
+    },
+    {
+      "id": "docs",
+      "label": "Docs",
+      "icon": "BookOpen",
+      "href": "/admin/docs",
+      "order": 110
+    }
+  ],
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "astro"],
+    "adapters": ["api", "runtime", "ui"],
+    "adapterConstraints": {
+      "next": { "api": "full", "runtime": "full", "ui": "full" },
+      "astro": { "api": "full", "runtime": "full", "ui": "full" }
+    },
+    "notes": "Admin dashboard API/runtime generation is validated for Next and Astro. Astro now generates a page shell that mounts the React admin dashboard as an island for full UI coverage."
+  }
+}

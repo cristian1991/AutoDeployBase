@@ -1,0 +1,47 @@
+{
+  "name": "framework-next",
+  "displayName": "Next.js",
+  "version": "1.0.0",
+  "type": "frameworks",
+  "category": "framework",
+  "tier": "public",
+  "description": "Next.js 14+ framework with App Router, TypeScript, and Tailwind CSS",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+  "dependencies": {
+    "next": "^14.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@tanstack/react-query": "^5.0.0",
+    "clsx": "^2.1.0",
+    "tailwind-merge": "^2.0.0",
+    "class-variance-authority": "^0.7.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "tailwindcss": "^3.4.0",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0",
+    "eslint": "^8.0.0",
+    "eslint-config-next": "^14.0.0"
+  },
+  "features": {
+    "routing": true,
+    "ssr": true,
+    "api": true,
+    "tailwind": true,
+    "typescript": true
+  },
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next"],
+    "adapters": ["scaffold", "runtime", "tooling"],
+    "adapterConstraints": {
+      "next": { "scaffold": "full", "runtime": "full", "tooling": "full" }
+    },
+    "notes": "Primary Next scaffold/runtime/tooling path is first-class and fully supported."
+  }
+}

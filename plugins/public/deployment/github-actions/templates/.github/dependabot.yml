@@ -1,0 +1,40 @@
+# Dependabot configuration
+# https://docs.github.com/en/code-security/dependabot/dependabot-version-updates
+
+version: 2
+updates:
+  # npm dependencies
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+    open-pull-requests-limit: 10
+    groups:
+      dependencies:
+        patterns:
+          - '*'
+        exclude-patterns:
+          - 'eslint*'
+          - 'prettier*'
+          - 'typescript*'
+      dev-dependencies:
+        dependency-type: 'development'
+        patterns:
+          - 'eslint*'
+          - 'prettier*'
+          - 'typescript*'
+          - '@types/*'
+    labels:
+      - 'dependencies'
+      - 'automerge'
+
+  # GitHub Actions
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+    labels:
+      - 'dependencies'
+      - 'github-actions'

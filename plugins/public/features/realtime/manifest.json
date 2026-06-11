@@ -1,0 +1,128 @@
+{
+  "name": "feature-realtime",
+  "displayName": "Real-time",
+  "version": "1.0.0",
+  "description": "Real-time features with WebSockets, Pusher, or Ably. Includes presence, channels, and React hooks",
+  "type": "features",
+  "tier": "public",
+  "category": "realtime",
+  "generator": "./generator.js",
+
+  "templates": {
+    "directory": "templates",
+    "structure": {
+      "lib/realtime": ["client.ts", "server.ts", "channels.ts"],
+      "lib/realtime/providers": ["index.ts", "pusher.ts", "ably.ts", "socketio.ts"],
+      "hooks": ["useChannel.ts", "usePresence.ts", "useEvent.ts"],
+      "components/realtime": ["PresenceList.tsx", "ConnectionStatus.tsx"]
+    }
+  },
+
+  "dependencies": {},
+
+  "optionalDependencies": {
+    "pusher": "^5.2.0",
+    "pusher-js": "^8.4.0",
+    "ably": "^2.0.0",
+    "socket.io": "^4.7.0",
+    "socket.io-client": "^4.7.0"
+  },
+
+  "features": [
+    "Unified real-time interface",
+    "Pusher integration",
+    "Ably integration",
+    "Socket.IO integration",
+    "Channel subscriptions",
+    "Presence tracking",
+    "React hooks (useChannel, usePresence, useEvent)",
+    "Connection status component",
+    "Automatic reconnection"
+  ],
+
+  "generates": {
+    "isolated": true,
+    "folder": "plugins/feature-realtime",
+    "files": [
+      "lib/realtime/client.ts",
+      "lib/realtime/server.ts",
+      "lib/realtime/channels.ts",
+      "lib/realtime/providers/index.ts",
+      "lib/realtime/providers/pusher.ts",
+      "lib/realtime/providers/ably.ts",
+      "lib/realtime/providers/socketio.ts",
+      "hooks/useChannel.ts",
+      "hooks/usePresence.ts",
+      "hooks/useEvent.ts",
+      "components/realtime/PresenceList.tsx",
+      "components/realtime/ConnectionStatus.tsx",
+      ".env.realtime.example"
+    ]
+  },
+
+  "registers": {
+    "apiRoutes": ["realtime/trigger", "realtime/presence"],
+    "exports": {
+      "@/lib/realtime": ["getRealtimeClient", "subscribe", "unsubscribe", "publish"],
+      "@/lib/realtime/server": ["triggerEvent", "getPresence"],
+      "@/hooks/useChannel": ["useChannel"],
+      "@/hooks/usePresence": ["usePresence"],
+      "@/hooks/useEvent": ["useEvent"]
+    }
+  },
+
+  "envVariables": [
+    {
+      "name": "REALTIME_PROVIDER",
+      "description": "Real-time provider: pusher, ably, socketio",
+      "required": true,
+      "default": "pusher"
+    },
+    {
+      "name": "PUSHER_APP_ID",
+      "description": "Pusher App ID",
+      "required": false
+    },
+    {
+      "name": "PUSHER_KEY",
+      "description": "Pusher Key (public)",
+      "required": false
+    },
+    {
+      "name": "PUSHER_SECRET",
+      "description": "Pusher Secret (server-side)",
+      "required": false
+    },
+    {
+      "name": "PUSHER_CLUSTER",
+      "description": "Pusher Cluster",
+      "required": false,
+      "default": "us2"
+    },
+    {
+      "name": "ABLY_API_KEY",
+      "description": "Ably API Key",
+      "required": false
+    },
+    {
+      "name": "SOCKETIO_URL",
+      "description": "Socket.IO Server URL",
+      "required": false
+    }
+  ],
+
+  "documentation": "https://docs.autodeploybase.dev/plugins/feature-realtime",
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "sveltekit", "astro"],
+    "adapters": ["runtime", "api", "ui"],
+    "adapterConstraints": {
+      "next": { "runtime": "full", "api": "full", "ui": "full" },
+      "remix": { "runtime": "full", "api": "full", "ui": "full" },
+      "nuxt": { "runtime": "full", "api": "full", "ui": "full" },
+      "sveltekit": { "runtime": "full", "api": "full", "ui": "full" },
+      "astro": { "runtime": "full", "api": "full", "ui": "full" }
+    },
+    "notes": "Realtime provider/runtime/api/ui paths are framework-aware across Next, Remix, Nuxt, SvelteKit, and Astro, including native Vue/Svelte UI where applicable plus Astro endpoint generation with React-island UI reuse."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "framework-nuxt",
+  "displayName": "Nuxt 3",
+  "version": "1.0.0",
+  "type": "frameworks",
+  "category": "framework",
+  "tier": "public",
+  "description": "Nuxt 3 framework with Vue 3, TypeScript, and Tailwind CSS",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+  "dependencies": {
+    "nuxt": "^3.10.0",
+    "vue": "^3.4.0",
+    "@pinia/nuxt": "^0.5.0",
+    "pinia": "^2.1.0",
+    "@vueuse/nuxt": "^10.0.0",
+    "@vueuse/core": "^10.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@nuxt/devtools": "^1.0.0",
+    "@nuxtjs/tailwindcss": "^6.10.0",
+    "vue-tsc": "^1.8.0"
+  },
+  "features": {
+    "routing": true,
+    "ssr": true,
+    "api": true,
+    "tailwind": true,
+    "typescript": true
+  },
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["nuxt"],
+    "adapters": ["scaffold", "runtime", "tooling"],
+    "adapterConstraints": {
+      "nuxt": { "scaffold": "full", "runtime": "full", "tooling": "full" }
+    },
+    "notes": "Primary Nuxt scaffold/runtime/tooling path is first-class and fully supported."
+  }
+}

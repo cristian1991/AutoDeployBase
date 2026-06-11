@@ -1,0 +1,66 @@
+{
+  "name": "ci-gitlab",
+  "displayName": "GitLab CI/CD",
+  "version": "1.0.0",
+  "description": "Comprehensive CI/CD pipelines for testing, building, and deployment",
+  "type": "deployment",
+  "tier": "public",
+  "category": "deployment",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+  "compatibleWith": {
+    "frameworks": ["next", "nuxt", "sveltekit", "react", "remix", "astro", "hono", "fresh"]
+  },
+  "generates": {
+    "isolated": false,
+    "files": [
+      ".gitlab-ci.yml",
+      ".gitlab/merge_request_templates/default.md",
+      ".gitlab/issue_templates/bug.md",
+      ".gitlab/issue_templates/feature.md"
+    ]
+  },
+  "templates": {
+    "directory": "templates",
+    "files": [
+      ".gitlab-ci.yml",
+      ".gitlab/merge_request_templates/default.md",
+      ".gitlab/issue_templates/bug.md",
+      ".gitlab/issue_templates/feature.md"
+    ]
+  },
+  "envVars": {
+    "required": [],
+    "optional": [
+      {
+        "name": "VERCEL_TOKEN",
+        "description": "Vercel API token for deployments"
+      },
+      {
+        "name": "SSH_PRIVATE_KEY",
+        "description": "SSH key for Docker server deployment"
+      },
+      {
+        "name": "DEPLOY_HOST",
+        "description": "Deployment server hostname"
+      },
+      {
+        "name": "DEPLOY_USER",
+        "description": "Deployment server username"
+      }
+    ]
+  },
+  "files": ["generator.js", "manifest.json", "templates/"],
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "astro"],
+    "adapters": ["pipeline"],
+    "adapterConstraints": {
+      "next": { "pipeline": "full" },
+      "remix": { "pipeline": "full" },
+      "nuxt": { "pipeline": "full" },
+      "astro": { "pipeline": "full" }
+    },
+    "notes": "GitLab pipeline generation is available for primary targets including Astro; explicit fixture coverage now validates the Astro pipeline lane too."
+  }
+}

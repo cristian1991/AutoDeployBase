@@ -1,0 +1,71 @@
+{
+  "name": "deploy-netlify",
+  "displayName": "Netlify Deployment",
+  "version": "1.0.0",
+  "description": "Deploy to Netlify with optimized settings for Next.js, Nuxt, SvelteKit, and static sites",
+  "type": "deployment",
+  "tier": "public",
+  "category": "deployment",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+
+  "compatibleWith": {
+    "frameworks": ["next", "nuxt", "sveltekit", "react", "remix", "astro"]
+  },
+
+  "features": [
+    "Framework-specific configuration",
+    "Edge Functions support",
+    "Serverless Functions",
+    "Form handling",
+    "Split testing (A/B)",
+    "Deploy previews",
+    "Branch deploys",
+    "Build plugins"
+  ],
+
+  "generates": {
+    "isolated": false,
+    "files": ["netlify.toml", ".netlify/state.json", "docs/deployment-netlify.md"]
+  },
+
+  "templates": {
+    "directory": "templates",
+    "frameworkSpecific": {
+      "next": ["configs/netlify.next.toml"],
+      "nuxt": ["configs/netlify.nuxt.toml"],
+      "sveltekit": ["configs/netlify.sveltekit.toml"],
+      "react": ["configs/netlify.react.toml"],
+      "astro": ["configs/netlify.astro.toml"]
+    },
+    "common": ["docs/deployment-netlify.md"]
+  },
+
+  "envVars": {
+    "required": [],
+    "optional": [
+      {
+        "name": "NETLIFY_AUTH_TOKEN",
+        "description": "Netlify personal access token for CLI deployments"
+      },
+      {
+        "name": "NETLIFY_SITE_ID",
+        "description": "Netlify site ID"
+      }
+    ]
+  },
+
+  "documentation": "https://docs.autodeploybase.dev/plugins/deploy-netlify",
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "astro"],
+    "adapters": ["config", "docs"],
+    "adapterConstraints": {
+      "next": { "config": "full", "docs": "full" },
+      "remix": { "config": "full", "docs": "full" },
+      "nuxt": { "config": "full", "docs": "full" },
+      "astro": { "config": "full", "docs": "full" }
+    },
+    "notes": "Framework-aware Netlify config templates exist for Next, Remix, Nuxt, and Astro; explicit fixture coverage now validates the Astro deployment config lane too."
+  }
+}

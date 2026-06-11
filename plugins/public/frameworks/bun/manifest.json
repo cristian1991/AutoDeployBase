@@ -1,0 +1,54 @@
+{
+  "name": "framework-bun",
+  "displayName": "Bun Fullstack",
+  "version": "0.1.0",
+  "description": "Bun-native fullstack lane: Bun.serve routing, runtime-level streaming SSR, and hydrated islands — the first lane where the adb-render-mode contract (ssr/csr/auto) is honored by the runtime itself instead of a framework.",
+  "type": "frameworks",
+  "tier": "public",
+  "category": "framework",
+  "generator": "./generator.js",
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.0.0"
+  },
+  "scripts": {
+    "dev": "bun --hot run server.tsx",
+    "start": "NODE_ENV=production bun run server.tsx",
+    "typecheck": "tsc --noEmit"
+  },
+  "generates": [
+    "server.tsx",
+    "lib/render-mode.tsx",
+    "client/hydrate.tsx",
+    "components/App.tsx",
+    "components/LiveClock.tsx",
+    "tsconfig.json",
+    ".bun-version"
+  ],
+  "compatibleWith": {
+    "databases": ["postgresql", "sqlite", "supabase", "turso", "mongodb", "planetscale"],
+    "deployment": ["docker", "railway"]
+  },
+  "runtimes": ["bun"],
+  "renderModeContract": {
+    "contract": "adb-render-mode",
+    "schemaVersion": "1.0",
+    "modes": ["auto", "ssr", "csr"],
+    "resolver": "lib/render-mode.tsx",
+    "notes": "\"use server\" pins ssr (never hydrated, zero client JS); \"use client\" pins csr (hydrated island); auto renders server-side."
+  },
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["bun"],
+    "adapters": ["scaffold", "tooling", "runtime-ssr"],
+    "adapterConstraints": {
+      "bun": { "scaffold": "full", "tooling": "full", "runtime-ssr": "full" }
+    },
+    "notes": "Runtime-level SSR via Bun.serve + renderToReadableStream; no framework dependency for server rendering. See docs/RUNTIME_BUN_SSR_ADAPTER.md."
+  }
+}

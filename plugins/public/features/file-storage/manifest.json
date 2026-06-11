@@ -1,0 +1,153 @@
+{
+  "name": "feature-file-storage",
+  "displayName": "File Storage",
+  "version": "1.0.0",
+  "description": "File uploads and storage with S3-compatible providers. Free: local storage. Premium: one-click S3, Cloudflare R2, DigitalOcean Spaces, Backblaze B2",
+  "type": "features",
+  "tier": "public",
+  "category": "storage",
+  "generator": "./generator.js",
+
+  "templates": {
+    "directory": "templates",
+    "structure": {
+      "lib/storage": ["client.ts", "runtime-endpoints.ts"],
+      "lib/storage/providers": ["index.ts", "local.ts", "s3.ts"],
+      "app/api/upload": ["route.ts"],
+      "app/api/upload/presign": ["route.ts"],
+      "app/api/upload/[key]": ["route.ts"],
+      "components/upload": ["FileUploader.tsx", "ImageGallery.tsx"]
+    }
+  },
+
+  "dependencies": {},
+
+  "optionalDependencies": {
+    "@aws-sdk/client-s3": "^3.0.0",
+    "@aws-sdk/s3-request-presigner": "^3.0.0"
+  },
+
+  "features": [
+    "Local file storage (free)",
+    "Amazon S3 provider (premium)",
+    "Cloudflare R2 provider (premium)",
+    "DigitalOcean Spaces provider (premium)",
+    "Backblaze B2 provider (premium)",
+    "Presigned URL generation",
+    "Drag-and-drop FileUploader component",
+    "ImageGallery component with lightbox"
+  ],
+
+  "generates": {
+    "isolated": true,
+    "folder": "plugins/feature-file-storage",
+    "files": [
+      "lib/storage/client.ts",
+      "lib/storage/runtime-endpoints.ts",
+      "lib/storage/providers/index.ts",
+      "lib/storage/providers/local.ts",
+      "lib/storage/providers/s3.ts",
+      "app/api/upload/route.ts",
+      "app/api/upload/presign/route.ts",
+      "app/api/upload/[key]/route.ts",
+      "components/upload/FileUploader.tsx",
+      "components/upload/ImageGallery.tsx",
+      ".env.storage.example"
+    ]
+  },
+
+  "registers": {
+    "apiRoutes": ["upload", "upload/presign", "upload/[key]"],
+    "exports": {
+      "@/lib/storage": [
+        "uploadFile",
+        "getPresignedUrl",
+        "deleteFile",
+        "getFileInfo",
+        "listFiles",
+        "verifyStorage"
+      ],
+      "@/lib/storage/runtime-endpoints": [
+        "getUploadApiBase",
+        "uploadEndpoint",
+        "uploadKeyEndpoint",
+        "uploadsPublicBase"
+      ],
+      "@/lib/storage/providers": [
+        "getProvider",
+        "clearProviderCache",
+        "LocalProvider",
+        "S3Provider"
+      ],
+      "@/components/upload": ["FileUploader", "ImageGallery"]
+    }
+  },
+
+  "envVariables": [
+    {
+      "name": "STORAGE_PROVIDER",
+      "description": "Storage provider: local, s3, r2, spaces, b2",
+      "required": false,
+      "default": "local"
+    },
+    {
+      "name": "UPLOAD_DIR",
+      "description": "Local upload directory",
+      "required": false,
+      "default": "./uploads"
+    },
+    {
+      "name": "MAX_FILE_SIZE",
+      "description": "Maximum file size in bytes",
+      "required": false,
+      "default": "10485760"
+    }
+  ],
+
+  "premiumProviders": [
+    {
+      "name": "s3",
+      "displayName": "Amazon S3",
+      "description": "AWS Simple Storage Service",
+      "envVars": ["S3_BUCKET", "S3_REGION", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"],
+      "tier": "premium"
+    },
+    {
+      "name": "r2",
+      "displayName": "Cloudflare R2",
+      "description": "S3-compatible storage with zero egress fees",
+      "envVars": ["R2_BUCKET", "R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"],
+      "tier": "premium"
+    },
+    {
+      "name": "spaces",
+      "displayName": "DigitalOcean Spaces",
+      "description": "S3-compatible object storage",
+      "envVars": ["SPACES_BUCKET", "SPACES_REGION", "SPACES_KEY", "SPACES_SECRET"],
+      "tier": "premium"
+    },
+    {
+      "name": "b2",
+      "displayName": "Backblaze B2",
+      "description": "Affordable cloud storage",
+      "envVars": ["B2_BUCKET", "B2_KEY_ID", "B2_APPLICATION_KEY", "B2_ENDPOINT"],
+      "tier": "premium"
+    }
+  ],
+
+  "documentation": "https://docs.autodeploybase.dev/plugins/feature-file-storage",
+
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "sveltekit", "astro"],
+    "adapters": ["api", "ui", "runtime"],
+    "adapterConstraints": {
+      "next": { "api": "full", "ui": "full", "runtime": "full" },
+      "remix": { "api": "full", "ui": "full", "runtime": "full" },
+      "nuxt": { "api": "full", "ui": "full", "runtime": "full" },
+      "sveltekit": { "api": "full", "ui": "full", "runtime": "full" },
+      "astro": { "api": "full", "ui": "full", "runtime": "full" }
+    },
+    "notes": "Adapter coverage validated across Next.js, Remix, Nuxt, SvelteKit, and Astro generation paths, using native Svelte output where available plus Astro endpoint generation with React-island upload/gallery UI reuse."
+  }
+}

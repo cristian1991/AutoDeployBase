@@ -1,0 +1,129 @@
+{
+  "name": "auth-jwt",
+  "displayName": "JWT Authentication",
+  "version": "1.0.0",
+  "type": "auth",
+  "category": "auth",
+  "tier": "public",
+  "description": "JSON Web Token authentication with access and refresh tokens",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+  "dependencies": {
+    "jsonwebtoken": "^9.0.0",
+    "bcryptjs": "^2.4.3",
+    "cookie": "^0.6.0"
+  },
+  "devDependencies": {
+    "@types/jsonwebtoken": "^9.0.0",
+    "@types/bcryptjs": "^2.4.0",
+    "@types/cookie": "^0.6.0"
+  },
+  "config": {
+    "accessTokenExpiry": "15m",
+    "refreshTokenExpiry": "7d",
+    "cookieSecure": true
+  },
+  "features": {
+    "registration": true,
+    "login": true,
+    "refresh": true,
+    "logout": true,
+    "passwordReset": false
+  },
+  "generates": {
+    "isolated": true,
+    "folder": "plugins/auth-jwt",
+    "files": [
+      "lib/auth.ts",
+      "lib/auth/tokens.ts",
+      "lib/auth/password.ts",
+      "lib/auth/runtime-endpoints.ts",
+      "middleware.ts",
+      "app/api/auth/register/route.ts",
+      "app/api/auth/login/route.ts",
+      "app/api/auth/refresh/route.ts",
+      "app/api/auth/logout/route.ts",
+      "app/api/auth/me/route.ts",
+      "prisma/schema-auth.prisma",
+      "hooks/use-auth.ts",
+      "app/auth-provider.tsx",
+      ".env.auth.example"
+    ]
+  },
+  "templates": {
+    "directory": "templates",
+    "files": [
+      "lib/auth.ts",
+      "lib/auth/tokens.ts",
+      "lib/auth/password.ts",
+      "lib/auth/runtime-endpoints.ts",
+      "middleware.ts",
+      "app/api/auth/register/route.ts",
+      "app/api/auth/login/route.ts",
+      "app/api/auth/refresh/route.ts",
+      "app/api/auth/logout/route.ts",
+      "app/api/auth/me/route.ts",
+      "prisma/schema-auth.prisma",
+      "hooks/use-auth.ts",
+      "app/auth-provider.tsx",
+      ".env.auth.example"
+    ]
+  },
+  "registers": {
+    "apiRoutes": ["auth/register", "auth/login", "auth/refresh", "auth/logout", "auth/me"],
+    "providers": ["AuthProvider"],
+    "exports": {
+      "@/lib/auth": ["getServerSession", "requireAuth"],
+      "@/lib/auth/tokens": [
+        "generateAccessToken",
+        "generateRefreshToken",
+        "verifyAccessToken",
+        "verifyRefreshToken",
+        "generateTokenPair"
+      ],
+      "@/lib/auth/password": ["hashPassword", "verifyPassword", "validatePasswordStrength"],
+      "@/lib/auth/runtime-endpoints": ["getAuthApiBase", "authEndpoint"],
+      "@/hooks/use-auth": ["useAuth"]
+    },
+    "prismaModels": ["User"]
+  },
+  "files": ["generator.js", "manifest.json", "templates/"],
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "sveltekit", "astro"],
+    "adapters": ["api", "provider", "auth", "runtime"],
+    "adapterConstraints": {
+      "next": {
+        "api": "full",
+        "auth": "full",
+        "provider": "full",
+        "runtime": "full"
+      },
+      "remix": {
+        "api": "full",
+        "auth": "full",
+        "provider": "full",
+        "runtime": "full"
+      },
+      "nuxt": {
+        "api": "full",
+        "auth": "full",
+        "provider": "full",
+        "runtime": "full"
+      },
+      "sveltekit": {
+        "api": "full",
+        "auth": "full",
+        "provider": "full",
+        "runtime": "full"
+      },
+      "astro": {
+        "api": "full",
+        "auth": "full",
+        "provider": "full",
+        "runtime": "full"
+      }
+    },
+    "notes": "Adapter coverage is validated across Next.js, Remix, Nuxt, SvelteKit, and Astro for API/auth/runtime generation; Astro and SvelteKit provider registration are now fixture-proven."
+  }
+}

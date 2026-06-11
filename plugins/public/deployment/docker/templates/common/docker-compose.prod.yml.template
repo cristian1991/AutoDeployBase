@@ -1,0 +1,26 @@
+# Production docker-compose configuration
+# Usage: docker compose -f docker-compose.prod.yml up -d
+
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: {{SERVICE_NAME}}-app
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+    {{DEPENDS_ON}}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+{{DB_SERVICE}}
+{{VOLUMES}}

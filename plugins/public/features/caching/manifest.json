@@ -1,0 +1,123 @@
+{
+  "name": "feature-caching",
+  "displayName": "Caching",
+  "version": "1.0.0",
+  "description": "High-performance caching with Redis. Free: in-memory LRU cache. Premium: one-click Redis, Upstash configuration",
+  "type": "features",
+  "tier": "public",
+  "category": "performance",
+  "generator": "./generator.js",
+
+  "templates": {
+    "directory": "templates",
+    "structure": {
+      "lib/cache": ["client.ts"],
+      "lib/cache/providers": ["index.ts", "memory.ts", "redis.ts", "upstash.ts"],
+      "middleware": ["cache.ts", "rate-limit.ts"],
+      "hooks": ["useCache.ts"]
+    }
+  },
+
+  "dependencies": {},
+
+  "optionalDependencies": {
+    "ioredis": "^5.0.0",
+    "@upstash/redis": "^1.28.0"
+  },
+
+  "features": [
+    "In-memory LRU cache (free)",
+    "Redis provider (premium)",
+    "Upstash serverless Redis (premium)",
+    "HTTP response caching middleware",
+    "Rate limiting middleware",
+    "useCache React hook",
+    "Tag-based invalidation",
+    "Pattern-based invalidation"
+  ],
+
+  "generates": {
+    "isolated": true,
+    "folder": "plugins/feature-caching",
+    "files": [
+      "lib/cache/client.ts",
+      "lib/cache/providers/index.ts",
+      "lib/cache/providers/memory.ts",
+      "lib/cache/providers/redis.ts",
+      "lib/cache/providers/upstash.ts",
+      "middleware/cache.ts",
+      "middleware/rate-limit.ts",
+      "hooks/useCache.ts",
+      ".env.cache.example"
+    ]
+  },
+
+  "registers": {
+    "exports": {
+      "@/lib/cache": [
+        "get",
+        "set",
+        "del",
+        "has",
+        "mget",
+        "mset",
+        "invalidatePattern",
+        "clear",
+        "getStats",
+        "cached",
+        "verifyCache"
+      ],
+      "@/lib/cache/providers": ["getProvider", "clearProviderCache"],
+      "@/middleware/cache": ["withCache"],
+      "@/middleware/rate-limit": ["withRateLimit", "checkRateLimit"],
+      "@/hooks/useCache": ["useCache"]
+    }
+  },
+
+  "envVariables": [
+    {
+      "name": "CACHE_PROVIDER",
+      "description": "Cache provider: memory, redis, upstash",
+      "required": false,
+      "default": "memory"
+    },
+    {
+      "name": "CACHE_TTL",
+      "description": "Default TTL in seconds",
+      "required": false,
+      "default": "3600"
+    }
+  ],
+
+  "premiumProviders": [
+    {
+      "name": "redis",
+      "displayName": "Redis",
+      "description": "Self-hosted or managed Redis",
+      "envVars": ["REDIS_URL"],
+      "tier": "premium"
+    },
+    {
+      "name": "upstash",
+      "displayName": "Upstash Redis",
+      "description": "Serverless Redis with REST API",
+      "envVars": ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"],
+      "tier": "premium"
+    }
+  ],
+
+  "documentation": "https://docs.autodeploybase.dev/plugins/feature-caching",
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "sveltekit", "astro"],
+    "adapters": ["runtime", "middleware", "ui"],
+    "adapterConstraints": {
+      "next": { "runtime": "full", "middleware": "full", "ui": "full" },
+      "remix": { "runtime": "full", "middleware": "full", "ui": "full" },
+      "nuxt": { "runtime": "full", "middleware": "full", "ui": "full" },
+      "sveltekit": { "runtime": "full", "middleware": "full", "ui": "full" },
+      "astro": { "runtime": "full", "middleware": "full", "ui": "full" }
+    },
+    "notes": "Cache runtime plus middleware/UI adapters are framework-aware across Next, Remix, Nuxt, SvelteKit, and Astro, including Svelte store-based hooks and Astro-standard Request/Response middleware variants."
+  }
+}

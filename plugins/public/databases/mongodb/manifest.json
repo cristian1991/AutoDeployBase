@@ -1,0 +1,113 @@
+{
+  "name": "database-mongodb",
+  "displayName": "MongoDB",
+  "version": "1.0.0",
+  "type": "databases",
+  "category": "database",
+  "tier": "public",
+  "description": "MongoDB database with Prisma ORM, including cursor pagination, text search, geospatial queries, and Docker setup with Mongo Express",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+
+  "templates": {
+    "directory": "templates",
+    "structure": {
+      "lib": ["prisma.ts", "db.ts", "mongo-utils.ts"],
+      "prisma": ["schema.prisma.template", "seed.ts"]
+    }
+  },
+
+  "dependencies": {
+    "@prisma/client": "^5.22.0"
+  },
+
+  "devDependencies": {
+    "prisma": "^5.22.0",
+    "ts-node": "^10.9.0"
+  },
+
+  "features": [
+    "Prisma ORM integration",
+    "MongoDB 7 Docker setup",
+    "Mongo Express admin UI",
+    "Cursor-based pagination",
+    "Offset-based pagination",
+    "Transaction helpers",
+    "Text search utilities",
+    "Geospatial query builders",
+    "ObjectId validation",
+    "Bulk operations helper",
+    "Seed file template"
+  ],
+
+  "generates": {
+    "isolated": false,
+    "files": [
+      "lib/prisma.ts",
+      "lib/db.ts",
+      "lib/mongo-utils.ts",
+      "prisma/schema.prisma",
+      "prisma/seed.ts",
+      "docker-compose.yml",
+      ".env.database.example"
+    ]
+  },
+
+  "registers": {
+    "exports": {
+      "@/lib/prisma": ["prisma"],
+      "@/lib/db": [
+        "paginate",
+        "cursorPaginate",
+        "withTransaction",
+        "textSearch",
+        "generateObjectId"
+      ],
+      "@/lib/mongo-utils": [
+        "isValidObjectId",
+        "buildAggregation",
+        "buildTextSearchQuery",
+        "buildNearQuery",
+        "buildDateRangeQuery",
+        "sanitizeInput",
+        "prepareBulkOperations"
+      ]
+    }
+  },
+
+  "config": {
+    "provider": "mongodb",
+    "env_var": "DATABASE_URL",
+    "default_port": 27017
+  },
+
+  "scripts": {
+    "db:push": "prisma db push",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio",
+    "db:generate": "prisma generate"
+  },
+
+  "envVariables": [
+    {
+      "name": "DATABASE_URL",
+      "description": "MongoDB connection string",
+      "required": true,
+      "example": "mongodb://admin:password@localhost:27017/myapp?authSource=admin"
+    }
+  ],
+
+  "documentation": "https://docs.autodeploybase.dev/plugins/database-mongodb",
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "astro"],
+    "adapters": ["runtime", "schema", "tooling"],
+    "adapterConstraints": {
+      "next": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "remix": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "nuxt": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "astro": { "runtime": "full", "schema": "full", "tooling": "full" }
+    },
+    "notes": "MongoDB runtime/schema/tooling outputs are framework-agnostic across Next, Remix, Nuxt, and Astro; explicit fixture coverage now validates the Astro lane too."
+  }
+}

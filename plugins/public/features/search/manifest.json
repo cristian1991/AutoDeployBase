@@ -1,0 +1,141 @@
+{
+  "name": "feature-search",
+  "displayName": "Search",
+  "version": "1.0.0",
+  "description": "Full-text search with Algolia, Meilisearch, or Typesense. Includes search UI components and indexing utilities",
+  "type": "features",
+  "tier": "public",
+  "category": "search",
+  "generator": "./generator.js",
+
+  "templates": {
+    "directory": "templates",
+    "structure": {
+      "lib/search": ["client.ts", "indexer.ts"],
+      "lib/search/providers": ["index.ts", "algolia.ts", "meilisearch.ts", "typesense.ts"],
+      "app/api/search": ["route.ts"],
+      "app/api/search/index": ["route.ts"],
+      "components/search": ["SearchBox.tsx", "SearchResults.tsx", "SearchModal.tsx"]
+    }
+  },
+
+  "dependencies": {},
+
+  "optionalDependencies": {
+    "algoliasearch": "^4.22.0",
+    "meilisearch": "^0.37.0",
+    "typesense": "^1.7.0"
+  },
+
+  "features": [
+    "Unified search interface",
+    "Algolia integration",
+    "Meilisearch integration",
+    "Typesense integration",
+    "Search UI components (SearchBox, Results, Modal)",
+    "Auto-indexing utilities",
+    "Faceted search support",
+    "Instant search with debouncing"
+  ],
+
+  "generates": {
+    "isolated": true,
+    "folder": "plugins/feature-search",
+    "files": [
+      "lib/search/client.ts",
+      "lib/search/indexer.ts",
+      "lib/search/providers/index.ts",
+      "lib/search/providers/algolia.ts",
+      "lib/search/providers/meilisearch.ts",
+      "lib/search/providers/typesense.ts",
+      "app/api/search/route.ts",
+      "app/api/search/index/route.ts",
+      "components/search/SearchBox.tsx",
+      "components/search/SearchResults.tsx",
+      "components/search/SearchModal.tsx",
+      ".env.search.example"
+    ]
+  },
+
+  "registers": {
+    "apiRoutes": ["search", "search/index"],
+    "exports": {
+      "@/lib/search": ["search", "searchWithFilters", "getSearchClient"],
+      "@/lib/search/indexer": [
+        "indexDocument",
+        "indexDocuments",
+        "deleteDocument",
+        "updateDocument",
+        "clearIndex"
+      ],
+      "@/lib/search/providers": ["getProvider", "getAvailableProviders"]
+    }
+  },
+
+  "envVariables": [
+    {
+      "name": "SEARCH_PROVIDER",
+      "description": "Search provider: algolia, meilisearch, typesense",
+      "required": true,
+      "default": "meilisearch"
+    },
+    {
+      "name": "ALGOLIA_APP_ID",
+      "description": "Algolia Application ID",
+      "required": false
+    },
+    {
+      "name": "ALGOLIA_SEARCH_KEY",
+      "description": "Algolia Search-only API Key (public)",
+      "required": false
+    },
+    {
+      "name": "ALGOLIA_ADMIN_KEY",
+      "description": "Algolia Admin API Key (server-side only)",
+      "required": false
+    },
+    {
+      "name": "MEILISEARCH_HOST",
+      "description": "Meilisearch server URL",
+      "required": false,
+      "default": "http://localhost:7700"
+    },
+    {
+      "name": "MEILISEARCH_API_KEY",
+      "description": "Meilisearch API Key",
+      "required": false
+    },
+    {
+      "name": "TYPESENSE_HOST",
+      "description": "Typesense server URL",
+      "required": false,
+      "default": "localhost"
+    },
+    {
+      "name": "TYPESENSE_PORT",
+      "description": "Typesense server port",
+      "required": false,
+      "default": "8108"
+    },
+    {
+      "name": "TYPESENSE_API_KEY",
+      "description": "Typesense API Key",
+      "required": false
+    }
+  ],
+
+  "documentation": "https://docs.autodeploybase.dev/plugins/feature-search",
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "sveltekit", "astro"],
+    "adapters": ["api", "runtime", "ui"],
+    "adapterConstraints": {
+      "next": { "api": "full", "runtime": "full", "ui": "full" },
+      "remix": { "api": "full", "runtime": "full", "ui": "full" },
+      "nuxt": { "api": "full", "runtime": "full", "ui": "full" },
+      "sveltekit": { "api": "full", "runtime": "full", "ui": "full" },
+      "astro": { "api": "full", "runtime": "full", "ui": "full" }
+    },
+    "notes": "Search runtime/API/UI adapters are framework-aware across Next, Remix, Nuxt, SvelteKit, and Astro, using native Vue/Svelte surfaces where appropriate plus Astro endpoint generation with React-island UI reuse."
+  }
+}

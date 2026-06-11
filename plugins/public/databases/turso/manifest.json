@@ -1,0 +1,96 @@
+{
+  "name": "database-turso",
+  "displayName": "Turso",
+  "version": "1.0.0",
+  "type": "databases",
+  "category": "database",
+  "tier": "public",
+  "description": "Turso edge SQLite database with Drizzle ORM, embedded replicas, and global low-latency access",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+
+  "templates": {
+    "directory": "templates",
+    "structure": {
+      "lib": ["db.ts", "schema.ts"]
+    }
+  },
+
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "drizzle-orm": "^0.34.0"
+  },
+
+  "devDependencies": {
+    "drizzle-kit": "^0.26.0"
+  },
+
+  "features": [
+    "Turso libSQL driver",
+    "Drizzle ORM integration",
+    "Edge runtime compatible",
+    "Embedded replicas support",
+    "Local SQLite fallback",
+    "Global low-latency",
+    "Offline-first capable",
+    "TypeScript types"
+  ],
+
+  "generates": {
+    "isolated": false,
+    "files": ["lib/db.ts", "lib/schema.ts", "drizzle.config.ts", ".env.database.example"]
+  },
+
+  "registers": {
+    "exports": {
+      "@/lib/db": ["db", "client"],
+      "@/lib/schema": ["*"]
+    }
+  },
+
+  "config": {
+    "provider": "turso",
+    "env_var": "TURSO_DATABASE_URL"
+  },
+
+  "scripts": {
+    "db:push": "drizzle-kit push",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio"
+  },
+
+  "envVariables": [
+    {
+      "name": "TURSO_DATABASE_URL",
+      "description": "Turso database URL",
+      "required": true,
+      "example": "libsql://your-database-org.turso.io"
+    },
+    {
+      "name": "TURSO_AUTH_TOKEN",
+      "description": "Turso authentication token",
+      "required": true,
+      "example": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9..."
+    },
+    {
+      "name": "TURSO_SYNC_URL",
+      "description": "URL for embedded replica sync (optional)",
+      "required": false
+    }
+  ],
+
+  "documentation": "https://docs.autodeploybase.dev/plugins/database-turso",
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "astro"],
+    "adapters": ["runtime", "schema", "tooling"],
+    "adapterConstraints": {
+      "next": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "remix": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "nuxt": { "runtime": "full", "schema": "full", "tooling": "full" },
+      "astro": { "runtime": "full", "schema": "full", "tooling": "full" }
+    },
+    "notes": "Turso runtime/schema/tooling outputs are framework-agnostic across Next, Remix, Nuxt, and Astro; explicit fixture coverage now validates the Astro lane too."
+  }
+}

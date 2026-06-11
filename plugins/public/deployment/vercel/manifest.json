@@ -1,0 +1,58 @@
+{
+  "name": "deploy-vercel",
+  "displayName": "Vercel Deployment",
+  "version": "1.0.0",
+  "description": "Deploy to Vercel with optimized settings for Next.js, Nuxt, and SvelteKit",
+  "type": "deployment",
+  "tier": "public",
+  "category": "deployment",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+  "compatibleWith": {
+    "frameworks": ["next", "nuxt", "sveltekit", "react", "remix", "astro"]
+  },
+  "generates": {
+    "isolated": false,
+    "files": ["vercel.json", ".vercelignore", "docs/deployment-vercel.md"]
+  },
+  "templates": {
+    "directory": "templates",
+    "frameworkSpecific": {
+      "next": ["configs/vercel.next.json"],
+      "nuxt": ["configs/vercel.nuxt.json"],
+      "sveltekit": ["configs/vercel.sveltekit.json"],
+      "react": ["configs/vercel.react.json"]
+    },
+    "common": [".vercelignore", "docs/deployment-vercel.md"]
+  },
+  "envVars": {
+    "required": [],
+    "optional": [
+      {
+        "name": "VERCEL_TOKEN",
+        "description": "Vercel API token for CLI deployments"
+      },
+      {
+        "name": "VERCEL_ORG_ID",
+        "description": "Vercel organization ID"
+      },
+      {
+        "name": "VERCEL_PROJECT_ID",
+        "description": "Vercel project ID"
+      }
+    ]
+  },
+  "files": ["generator.js", "manifest.json", "templates/"],
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "astro"],
+    "adapters": ["config", "docs"],
+    "adapterConstraints": {
+      "next": { "config": "full", "docs": "full" },
+      "remix": { "config": "full", "docs": "full" },
+      "nuxt": { "config": "full", "docs": "full" },
+      "astro": { "config": "full", "docs": "full" }
+    },
+    "notes": "Deployment config/docs generation is available across primary targets including Astro; explicit fixture coverage now validates the Astro Vercel config lane too."
+  }
+}

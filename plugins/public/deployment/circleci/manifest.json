@@ -1,0 +1,64 @@
+{
+  "name": "ci-circleci",
+  "displayName": "CircleCI CI/CD",
+  "version": "1.0.0",
+  "description": "Comprehensive CI/CD pipelines using CircleCI orbs and workflows",
+  "type": "deployment",
+  "tier": "public",
+  "category": "deployment",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+  "compatibleWith": {
+    "frameworks": ["next", "nuxt", "sveltekit", "react", "remix", "astro", "hono", "fresh"]
+  },
+  "generates": {
+    "isolated": false,
+    "files": [".circleci/config.yml"]
+  },
+  "templates": {
+    "directory": "templates",
+    "files": [".circleci/config.yml"]
+  },
+  "envVars": {
+    "required": [],
+    "optional": [
+      {
+        "name": "VERCEL_TOKEN",
+        "description": "Vercel API token for deployments"
+      },
+      {
+        "name": "DOCKER_USER",
+        "description": "Docker Hub username"
+      },
+      {
+        "name": "DOCKER_PASS",
+        "description": "Docker Hub password"
+      },
+      {
+        "name": "SSH_FINGERPRINT",
+        "description": "SSH key fingerprint for server deployment"
+      },
+      {
+        "name": "AWS_ACCESS_KEY_ID",
+        "description": "AWS access key for deployments"
+      },
+      {
+        "name": "AWS_SECRET_ACCESS_KEY",
+        "description": "AWS secret key for deployments"
+      }
+    ]
+  },
+  "files": ["generator.js", "manifest.json", "templates/"],
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "astro"],
+    "adapters": ["pipeline"],
+    "adapterConstraints": {
+      "next": { "pipeline": "full" },
+      "remix": { "pipeline": "full" },
+      "nuxt": { "pipeline": "full" },
+      "astro": { "pipeline": "full" }
+    },
+    "notes": "CircleCI pipeline scaffold is available for core targets including Astro; explicit fixture coverage now validates the Astro pipeline lane too."
+  }
+}

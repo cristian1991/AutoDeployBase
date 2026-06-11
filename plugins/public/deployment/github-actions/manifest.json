@@ -1,0 +1,69 @@
+{
+  "name": "ci-github-actions",
+  "displayName": "GitHub Actions CI/CD",
+  "version": "1.0.0",
+  "description": "Comprehensive CI/CD workflows for testing, building, and deployment",
+  "type": "deployment",
+  "tier": "public",
+  "category": "deployment",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+  "compatibleWith": {
+    "frameworks": ["next", "nuxt", "sveltekit", "react", "remix", "astro"]
+  },
+  "generates": {
+    "isolated": false,
+    "files": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/deploy.yml",
+      ".github/workflows/release.yml",
+      ".github/dependabot.yml",
+      ".github/pull_request_template.md"
+    ]
+  },
+  "templates": {
+    "directory": "templates",
+    "files": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/deploy-vercel.yml",
+      ".github/workflows/deploy-docker.yml",
+      ".github/workflows/release.yml",
+      ".github/dependabot.yml",
+      ".github/pull_request_template.md"
+    ]
+  },
+  "envVars": {
+    "required": [],
+    "optional": [
+      {
+        "name": "VERCEL_TOKEN",
+        "description": "Vercel API token for deployments"
+      },
+      {
+        "name": "VERCEL_ORG_ID",
+        "description": "Vercel organization ID"
+      },
+      {
+        "name": "VERCEL_PROJECT_ID",
+        "description": "Vercel project ID"
+      },
+      {
+        "name": "CODECOV_TOKEN",
+        "description": "Codecov token for coverage reports"
+      }
+    ]
+  },
+  "files": ["generator.js", "manifest.json", "templates/"],
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["next", "remix", "nuxt", "astro"],
+    "adapters": ["pipeline"],
+    "adapterConstraints": {
+      "next": { "pipeline": "full" },
+      "remix": { "pipeline": "full" },
+      "nuxt": { "pipeline": "full" },
+      "astro": { "pipeline": "full" }
+    },
+    "notes": "CI/CD workflow generation is framework-aware for primary targets including Astro; explicit fixture coverage now validates the Astro pipeline lane too."
+  }
+}

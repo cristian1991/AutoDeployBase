@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "sveltekit",
+  "buildCommand": "npm run build",
+  "installCommand": "npm install",
+  "devCommand": "npm run dev",
+  "outputDirectory": ".svelte-kit",
+  "regions": ["iad1"],
+  "env": {
+    "DATABASE_URL": "@database_url"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "framework-react",
+  "displayName": "React + Vite",
+  "version": "1.0.0",
+  "type": "frameworks",
+  "category": "framework",
+  "tier": "public",
+  "description": "React framework with Vite build tool and TailwindCSS",
+  "author": "AutoDeployBase",
+  "generator": "./generator.js",
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.0.0",
+    "@tanstack/react-query": "^5.0.0"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "tailwindcss": "^3.4.0",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0"
+  },
+  "features": {
+    "routing": true,
+    "ssr": false,
+    "api": false,
+    "tailwind": true
+  },
+  "portability": {
+    "status": "portable",
+    "frameworksSupported": ["react"],
+    "adapters": ["scaffold", "tooling"],
+    "adapterConstraints": {
+      "react": { "scaffold": "full", "tooling": "full" }
+    },
+    "notes": "Framework base contract is scaffold + tooling only; runtime SSR/API capabilities are intentionally out of scope for this plugin and not claimed in portability adapters."
+  }
+}
